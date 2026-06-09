@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>EduPicker | Random Student Selector</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind.config.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50 w-full">
+        <div class="flex justify-between items-center w-full px-md md:px-lg max-w-container-max mx-auto h-16">
+            <div class="flex items-center gap-xl">
+                <span class="font-display text-headline-md font-bold text-primary">EduPicker</span>
+                <nav class="hidden md:flex gap-lg items-center">
+                    <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+                    <a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Random Picker</a>
+                    <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Analytics</a>
+                    <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">History</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-md">
+                <div class="hidden sm:block text-right">
+                    <span class="block font-label-md text-label-md text-on-surface font-bold">Class: 10-A</span>
+                </div>
+                <div class="flex gap-sm">
+                    <button class="p-sm text-on-surface-variant hover:bg-surface-container rounded-full transition-all active:scale-95">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="p-sm text-on-surface-variant hover:bg-surface-container rounded-full transition-all active:scale-95">
+                        <span class="material-symbols-outlined">settings</span>
+                    </button>
+                </div>
+                <div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+                    <img alt="Teacher Profile Avatar" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcAzulVgQrCLS0BgKTSDSwiJ-Fis8vI9-j-vuluPgbPYTiPWkAwZOoSA5ERwMpi1ggbOUsurrVIeApzdQDMzNTZld1wSbpMlPiI62lnXbVhEejLbpG6NxG9FNYZ3G_uKCaQKfzl0Q9DsAsunSDr-VFHL7kEfyAiIqmojXfooclgH47dxEv88oYfZR_yaR4lAudkJw-KtCUSPnNfCFVMdMjtBC5LLUzAhn0DC35GCVsWj1p8ElAZOjsj6CrHD_XQUIlwxEZEu-22N4"/>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-container-max mx-auto px-md md:px-lg py-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+            
+            <aside class="lg:col-span-3 space-y-lg order-2 lg:order-1">
+                <section class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-surface-container">
+                    <div class="flex items-center gap-sm mb-md">
+                        <span class="material-symbols-outlined text-primary">groups</span>
+                        <h2 class="font-headline-sm text-headline-sm">Participation</h2>
+                    </div>
+                    <div class="space-y-sm">
+                        <div class="flex justify-between items-end">
+                            <span class="font-label-md text-label-md text-on-surface-variant">Session Progress</span>
+                            <span class="font-headline-sm text-headline-sm text-primary">24<span class="text-body-sm font-normal text-outline">/28</span></span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full bg-primary-container rounded-full transition-all duration-1000" style="width: 85%"></div>
+                        </div>
+                        <p class="text-body-sm text-on-surface-variant pt-sm">4 students remaining for full session coverage.</p>
+                    </div>
+                </section>
+                
+                <section class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-surface-container">
+                    <h2 class="font-headline-sm text-headline-sm mb-md">Recent Picks</h2>
+                    <ul class="space-y-md" id="recent-picks-list">
+                        <li class="flex items-center justify-between p-sm rounded-lg bg-surface hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant">
+                            <div class="flex items-center gap-md">
+                                <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold text-xs">SM</div>
+                                <span class="font-label-md text-label-md">Sarah Miller</span>
+                            </div>
+                            <span class="text-xs text-outline">2m ago</span>
+                        </li>
+                        <li class="flex items-center justify-between p-sm rounded-lg bg-surface">
+                            <div class="flex items-center gap-md">
+                                <div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-bold text-xs">JW</div>
+                                <span class="font-label-md text-label-md">James Wilson</span>
+                            </div>
+                            <span class="text-xs text-outline">5m ago</span>
+                        </li>
+                        <li class="flex items-center justify-between p-sm rounded-lg bg-surface">
+                            <div class="flex items-center gap-md">
+                                <div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-bold text-xs">AL</div>
+                                <span class="font-label-md text-label-md">Ava Lopez</span>
+                            </div>
+                            <span class="text-xs text-outline">12m ago</span>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
+
+            <section class="lg:col-span-9 order-1 lg:order-2">
+                <div class="bg-surface-container-lowest rounded-xl p-xl md:p-xxl flex flex-col items-center justify-center min-h-[600px] card-shadow border border-surface-container relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-5 pointer-events-none">
+                        <div class="absolute -top-24 -left-24 w-64 h-64 bg-primary rounded-full blur-3xl"></div>
+                        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-tertiary rounded-full blur-3xl"></div>
+                    </div>
+                    
+                    <div class="mb-xl text-center opacity-0 transition-opacity duration-500 scale-95 transform" id="winner-announcement">
+                        <span class="text-label-md font-label-md text-primary uppercase tracking-widest">Selected Student</span>
+                        <h3 class="font-headline-xl text-headline-xl text-on-surface mt-sm" id="winner-name">Select Next!</h3>
+                    </div>
+                    
+                    <div class="wheel-container relative w-64 h-64 md:w-80 md:h-80 mb-xl flex items-center justify-center">
+                        <div class="absolute -top-4 z-20 text-primary scale-150">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_drop_down</span>
+                        </div>
+                        <div class="relative w-full h-full rounded-full border-8 border-surface-container-high shadow-xl flex items-center justify-center transition-transform overflow-hidden bg-white" id="visual-wheel">
+                            <div class="absolute inset-0 flex items-center justify-center rotate-45">
+                                <div class="w-full h-1 bg-surface-container-high"></div>
+                                <div class="w-1 h-full bg-surface-container-high"></div>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center rotate-[135deg]">
+                                <div class="w-full h-1 bg-surface-container-high"></div>
+                                <div class="w-1 h-full bg-surface-container-high"></div>
+                            </div>
+                            <div class="z-10 w-24 h-24 rounded-full bg-primary-container flex items-center justify-center text-on-primary shadow-lg border-4 border-white">
+                                <span class="material-symbols-outlined text-4xl">school</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative z-10 w-full max-w-xs">
+                        <button class="w-full bg-primary-container hover:bg-primary text-white font-headline-sm py-md px-xl rounded-xl transition-all duration-300 shadow-lg hover:shadow-primary-container/20 flex items-center justify-center gap-md group active:scale-95" id="spin-button">
+                            <span class="material-symbols-outlined transition-transform group-hover:rotate-180">refresh</span>
+                            Pick Random Student
+                        </button>
+                        <p class="text-center text-body-sm text-outline mt-md">Keyboard Shortcut: Spacebar</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg mt-xl">
+                    <button class="bg-surface-container-lowest p-lg rounded-xl border border-surface-container card-shadow flex items-center gap-md hover:border-primary transition-all group">
+                        <div class="p-sm bg-primary-fixed rounded-lg text-on-primary-fixed group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined">filter_list</span>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-label-md text-label-md text-on-surface">Filter List</p>
+                            <p class="text-xs text-outline">Exclude recent</p>
+                        </div>
+                    </button>
+                    <button class="bg-surface-container-lowest p-lg rounded-xl border border-surface-container card-shadow flex items-center gap-md hover:border-primary transition-all group">
+                        <div class="p-sm bg-tertiary-fixed rounded-lg text-on-tertiary-fixed group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined">timer</span>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-label-md text-label-md text-on-surface">Start Timer</p>
+                            <p class="text-xs text-outline">Set response time</p>
+                        </div>
+                    </button>
+                    <button class="bg-surface-container-lowest p-lg rounded-xl border border-surface-container card-shadow flex items-center gap-md hover:border-primary transition-all group" id="open-roster-btn">
+                        <div class="p-sm bg-primary-fixed rounded-lg text-on-primary-fixed group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined">edit</span>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-label-md text-label-md text-on-surface">Edit Roster</p>
+                            <p class="text-xs text-outline">Add/Remove students</p>
+                        </div>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-surface-container-lowest border-t border-outline-variant">
+        <div class="w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md max-w-container-max mx-auto">
+            <div class="flex flex-col md:items-start items-center">
+                <span class="font-display text-headline-sm text-primary">EduPicker</span>
+                <p class="text-body-sm text-on-surface-variant">© 2024 EduPicker Modern Educator Tools</p>
+            </div>
+            <nav class="flex gap-lg flex-wrap justify-center">
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-primary transition-all" href="#">Privacy Policy</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-primary transition-all" href="#">Terms of Service</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-primary transition-all" href="#">Help Center</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-primary transition-all" href="#">Feedback</a>
+            </nav>
+        </div>
+    </footer>
+
+    <div class="hidden fixed inset-0 z-[100] flex items-center justify-center p-md" id="roster-modal">
+        <div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" id="modal-overlay"></div>
+        <div class="relative bg-surface-container-lowest w-full max-w-2xl rounded-xl shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-lg border-b border-surface-container flex justify-between items-center">
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Roster Management</h2>
+                    <p class="text-body-sm text-on-surface-variant">Manage your class list for random selection</p>
+                </div>
+                <button class="p-sm hover:bg-surface-container rounded-full transition-colors" id="close-modal">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-lg overflow-y-auto space-y-xl">
+                <div class="space-y-sm">
+                    <label class="font-label-md text-label-md text-on-surface">Add Student Individually</label>
+                    <div class="flex gap-sm">
+                        <input class="flex-1 rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Enter student name..." type="text"/>
+                        <button class="bg-primary-container text-white px-lg py-sm rounded-lg font-label-md hover:bg-primary transition-colors flex items-center gap-sm">
+                            <span class="material-symbols-outlined text-sm">add</span> Add
+                        </button>
+                    </div>
+                </div>
+                <div class="space-y-sm">
+                    <label class="font-label-md text-label-md text-on-surface">Bulk Import</label>
+                    <textarea class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="One name per line..." rows="4"></textarea>
+                    <button class="text-primary font-label-md hover:underline flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-sm">upload</span> Import List
+                    </button>
+                </div>
+                <div class="space-y-sm">
+                    <div class="flex justify-between items-center">
+                        <label class="font-label-md text-label-md text-on-surface">Current Roster (24 Students)</label>
+                        <button class="text-error font-label-sm hover:underline">Clear All</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                        <div class="flex items-center justify-between p-sm bg-surface-container-low rounded-lg border border-surface-container">
+                            <span class="text-body-sm">Daniel Okai</span>
+                            <button class="text-outline hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">delete</span></button>
+                        </div>
+                        <div class="flex items-center justify-between p-sm bg-surface-container-low rounded-lg border border-surface-container">
+                            <span class="text-body-sm">Alphaeus Akpaloo</span>
+                            <button class="text-outline hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">delete</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-lg border-t border-surface-container bg-surface-container-lowest flex justify-end gap-md">
+                <button class="px-lg py-sm rounded-lg font-label-md text-on-surface-variant hover:bg-surface-container transition-colors" id="cancel-modal">Cancel</button>
+                <button class="px-lg py-sm rounded-lg font-label-md bg-primary-container text-white hover:bg-primary transition-colors">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
